@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Situs pencarian canggih dengan integrasi Google Custom Search">
+    <meta name="description" content="Mesin pencari modern dengan Google Custom Search Engine dan dark mode">
+    <!-- Tambahkan di head -->
+<link rel="preconnect" href="https://cse.google.com">
+<link rel="dns-prefetch" href="https://cse.google.com">
     
     <!-- SEO Metadata -->
-    <title>Search Engine Wildan Fauzy - CSE Website</title>
-    <meta name="keywords" content="pencarian, search engine, google custom search, SEO">
-    <meta name="author" content="wilblog">
+    <title>Modern Search Engine - Dark Mode CSE</title>
+    <meta name="keywords" content="pencarian, search engine, google cse, dark mode">
+    <meta name="author" content="Your Name">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Search Engine Optimized - CSE Website">
-    <meta property="og:description" content="Situs pencarian canggih dengan integrasi Google Custom Search">
+    <meta property="og:title" content="Modern Search Engine - Dark Mode CSE">
+    <meta property="og:description" content="Mesin pencari modern dengan Google CSE dan tampilan dark mode">
     <meta property="og:type" content="website">
     
     <!-- Structured Data -->
@@ -31,22 +34,34 @@
 
     <style>
         :root {
-            --primary-color: #4285f4;
-            --text-color: #333;
-            --bg-color: #f8f9fa;
+            --primary-color: #4a90e2;
+            --bg-color: #ffffff;
+            --text-color: #2d3436;
+            --card-bg: #f8f9fa;
+            --border-color: #e0e0e0;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #78a7ff;
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --card-bg: #2d2d2d;
+            --border-color: #404040;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            transition: background-color 0.3s, color 0.3s;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             line-height: 1.6;
             color: var(--text-color);
             background-color: var(--bg-color);
+            min-height: 100vh;
         }
 
         .container {
@@ -56,41 +71,57 @@
         }
 
         header {
-            background-color: #fff;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            background: linear-gradient(135deg, var(--primary-color), #2b6cb0);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            padding: 12px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 2rem auto;
         }
 
         .search-box {
             display: flex;
-            gap: 10px;
-            max-width: 600px;
-            margin: 2rem auto;
+            gap: 12px;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
 
         #search-input {
             flex: 1;
-            padding: 12px;
-            border: 2px solid var(--primary-color);
-            border-radius: 24px;
+            padding: 14px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
             font-size: 16px;
+            background: var(--bg-color);
+            color: var(--text-color);
         }
 
         button {
-            padding: 12px 24px;
-            background-color: var(--primary-color);
+            padding: 14px 28px;
+            background: var(--primary-color);
             color: white;
             border: none;
-            border-radius: 24px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: opacity 0.3s;
-        }
-
-        button:hover {
-            opacity: 0.9;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         #search-results {
@@ -98,11 +129,18 @@
             min-height: 500px;
         }
 
-        .gcse-searchresults {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        .gsc-control-cse {
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+        }
+
+        .gsc-result {
+            background: var(--card-bg) !important;
+            border-radius: 8px !important;
+            margin-bottom: 1rem !important;
+            padding: 1.5rem !important;
+            border: 1px solid var(--border-color) !important;
         }
 
         @media (max-width: 768px) {
@@ -111,11 +149,12 @@
             }
             
             .search-box {
-                margin: 1rem auto;
+                flex-direction: column;
             }
             
-            #search-input {
-                font-size: 14px;
+            button {
+                width: 100%;
+                justify-content: center;
             }
         }
     </style>
@@ -123,69 +162,91 @@
 <body>
     <header>
         <nav class="container">
-            <h1>Situs Pencarian</h1>
+            <h1 style="color: white;">🔍 Modern Search</h1>
         </nav>
     </header>
 
-    <main class="container">
-        <form id="search-form" class="search-box">
-            <input type="search" id="search-input" 
-                   placeholder="Masukkan kata kunci..." 
-                   aria-label="Search">
-            <button type="submit">Cari</button>
-        </form>
+    <div class="theme-toggle" onclick="toggleTheme()">🌓</div>
 
-        <div id="search-results"></div>
+    <main class="container">
+        <div class="search-container">
+            <form id="search-form" class="search-box">
+                <input type="search" id="search-input" 
+                       placeholder="Cari sesuatu..."
+                       aria-label="Search input">
+                <button type="submit">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    Cari
+                </button>
+            </form>
+
+            <div id="search-results"></div>
+        </div>
     </main>
 
     <!-- Google CSE Script -->
     <script async src="https://cse.google.com/cse.js?cx=e7b024a89e7884f7a"></script>
     <script>
-        // Inisialisasi Google CSE
-        (function() {
-            const cx = 'e7b024a89e7884f7a';
-            const gcse = document.createElement('script');
-            gcse.type = 'text/javascript';
-            gcse.async = true;
-            gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
-            const s = document.getElementsByTagName('script')[0];
-            s.parentNode.insertBefore(gcse, s);
-        })();
+        // Theme Management
+        const storedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', storedTheme);
 
-        // Custom search handler
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Google CSE Initialization
+        const initSearch = () => {
+            window.google.search.cse.element.render({
+                div: "search-results",
+                tag: "searchresults-only",
+                attributes: {
+                    queryParameterName: "q"
+                }
+            });
+        };
+
+        // Search Handler
         document.getElementById('search-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            const query = document.getElementById('search-input').value;
+            const query = document.getElementById('search-input').value.trim();
             if (query) {
-                performSearch(query);
+                const searchElement = document.getElementById('search-results');
+                searchElement.execute(query);
+                updateURL(query);
             }
         });
 
-        function performSearch(query) {
-            const element = document.getElementById('search-results');
-            window.google.search.cse.element.render({
-                div: element,
-                tag: 'searchresults-only',
-                gname: 'gsearch',
-                attributes: {
-                    queryParameterName: 'q'
-                }
-            });
-            element.execute(query);
-            
-            // Update URL untuk SEO
+        // URL Management
+        function updateURL(query) {
             const searchParams = new URLSearchParams(window.location.search);
             searchParams.set('q', query);
-            window.history.pushState({}, '', `?${searchParams.toString()}`);
+            window.history.replaceState({}, '', `?${searchParams.toString()}`);
         }
 
-        // Tangani parameter query saat load halaman
+        // Initial Load
         window.addEventListener('load', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const query = urlParams.get('q');
+            
             if (query) {
                 document.getElementById('search-input').value = query;
-                performSearch(query);
+                initSearch();
+                document.getElementById('search-results').execute(query);
+            }
+            
+            // Initialize CSE
+            if (!window.google) {
+                const script = document.createElement('script');
+                script.src = `https://cse.google.com/cse.js?cx=e7b024a89e7884f7a`;
+                document.head.appendChild(script);
+                script.onload = initSearch;
             }
         });
     </script>
