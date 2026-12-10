@@ -1,28 +1,247 @@
 <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="https://search.fauzy.eu.org" />
-<title>Pencarian | search.Fauzy.eu.org</title>
-<meta http-equiv="Content-Language" content="id-ID">
-<meta name="description" content="Pencarian wildanfauzy. Search Powered by google.">
-<meta name="keywords" content="perpustakaan, Wildan Fauzy OS, Linux, Start, Search, google, Engine">
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "url": "https://search.fauzy.eu.org/",
-        "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://search.fauzy.eu.org/search?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-        }
-    }
-    </script>
+<title>search.fauzy.eu.org — Pencarian Semua Situs Wildan Fauzy</title>
+<meta name="description" content="Mesin pencari mandiri untuk semua situs Wildan Fauzy: 5.000+ ebook PerpusDigital, artikel blog, catatan, FreedomFund, dan Brek Store.">
+<link rel="canonical" href="https://search.fauzy.eu.org/">
+<meta property="og:site_name" content="Fauzy Search">
+<meta property="og:title" content="search.fauzy.eu.org">
+<meta property="og:description" content="Cari di semua situs Wildan Fauzy: PerpusDigital, blog, notes, FreedomFund, Brek Store.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#382110">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Fauzy Search","url":"https://search.fauzy.eu.org/","potentialAction":{"@type":"SearchAction","target":"https://search.fauzy.eu.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+<style>
+:root{
+  --bg:#fff; --surface:#fff; --text:#202124; --muted:#5f6368; --border:#dfe1e5;
+  --link:#1a0dab; --url:#006621; --accent:#a9713a; --accent-strong:#382110;
+  --chip:#f1f3f4; --mark:#fff3b0; --shadow:0 1px 6px rgba(32,33,36,.28);
+}
+html[data-theme="dark"]{
+  --bg:#202124; --surface:#202124; --text:#e8eaed; --muted:#9aa0a6; --border:#3c4043;
+  --link:#8ab4f8; --url:#81c995; --chip:#303134; --mark:#5c4b00; --shadow:0 1px 6px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:arial,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.logo{font-family:Georgia,'Times New Roman',serif;font-weight:700;color:var(--accent-strong);letter-spacing:-.5px}
+html[data-theme="dark"] .logo{color:#f5e9d5}
+.logo .acc{color:var(--accent)}
+.logo .light{color:var(--muted);font-weight:400}
+/* ---------- home ---------- */
+#home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px 40px}
+#home .logo{font-size:64px}
+#home .tagline{color:var(--muted);margin:10px 0 28px;font-size:15px;text-align:center}
+.searchbox{display:flex;align-items:center;gap:10px;width:100%;max-width:584px;border:1px solid var(--border);border-radius:24px;padding:0 16px;height:48px;background:var(--surface)}
+.searchbox:hover,.searchbox:focus-within{box-shadow:var(--shadow);border-color:transparent}
+.searchbox svg{flex:none;color:var(--muted)}
+.searchbox input{flex:1;border:0;outline:0;font-size:16px;background:transparent;color:var(--text);height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px;max-width:584px}
+.chip{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:16px;padding:7px 14px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--muted)}
+.stats-line{color:var(--muted);font-size:13px;margin-top:18px}
+/* ---------- results ---------- */
+#results{display:none;flex:1;width:100%}
+.rhead{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:14px 16px 0;z-index:5}
+.rhead-row{display:flex;align-items:center;gap:18px;max-width:1100px;margin:0 auto}
+.rhead .logo{font-size:26px;white-space:nowrap}
+.rhead .searchbox{max-width:640px;height:44px}
+.filters{display:flex;gap:6px;max-width:1100px;margin:12px auto 0;overflow-x:auto;padding-bottom:10px}
+.fbtn{border:0;background:transparent;color:var(--muted);font-size:13px;padding:6px 10px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.fbtn.on{color:var(--accent-strong);border-bottom-color:var(--accent);font-weight:700}
+html[data-theme="dark"] .fbtn.on{color:#f5e9d5}
+.rwrap{max-width:1100px;margin:0 auto;padding:8px 16px 40px}
+.rstats{color:var(--muted);font-size:13px;margin:10px 0 18px}
+.result{margin-bottom:30px;max-width:640px}
+.result .site{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text)}
+.result .site .badge{background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.result .site .crumb{color:var(--muted);font-size:12px}
+.result h3{margin:5px 0 4px;font-size:20px;font-weight:400;line-height:1.3}
+.result h3 a{color:var(--link)}
+.result p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
+#more{display:none;margin:6px auto 30px;border:1px solid var(--border);background:var(--surface);color:var(--link);border-radius:20px;padding:10px 26px;font-size:14px;cursor:pointer}
+.noresult{max-width:640px;color:var(--muted);font-size:15px;line-height:1.7}
+footer{border-top:1px solid var(--border);padding:16px;text-align:center;color:var(--muted);font-size:13px}
+footer a{color:var(--muted);margin:0 8px}
+#themeBtn{position:fixed;top:12px;right:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:16px;z-index:9}
+@media(max-width:600px){#home .logo{font-size:44px}.rhead .logo{display:none}.result h3{font-size:18px}}
+</style>
 </head>
-<body bgcolor="#000000">
-<p class="padding"><div align="center"><a href="https://wildan.fauzy.eu.org"><img src="https://wildan.fauzy.eu.org/img/about.png" alt="Pencarian fauzy.eu.org" width="150" height="150" vspace="25" align="middle" border="0" title="mesin pencarian wildan fauzy blog"></a>
-<script async src="https://cse.google.com/cse.js?cx=e7b024a89e7884f7a"></script>
-<div class="gcse-searchbox"></div>
-<div class="gcse-searchresults"></div>
+<body>
+<button id="themeBtn" title="Mode gelap/terang">◐</button>
+
+<main id="home">
+  <div class="logo">fauzy<span class="acc">.</span><span class="light">search</span></div>
+  <p class="tagline">Cari di semua situs Wildan Fauzy — PerpusDigital, blog, notes, FreedomFund &amp; Brek Store</p>
+  <form class="searchbox" id="homeForm" role="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+    <input id="homeInput" type="search" name="q" placeholder="Cari buku, artikel, catatan…" autocomplete="off" autofocus>
+  </form>
+  <div class="chips" id="suggest"></div>
+  <p class="stats-line" id="homeStats">Memuat indeks…</p>
+</main>
+
+<main id="results">
+  <div class="rhead">
+    <div class="rhead-row">
+      <a class="logo" href="/" id="logoLink">fauzy<span class="acc">.</span><span class="light">search</span></a>
+      <form class="searchbox" id="resForm" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+        <input id="resInput" type="search" name="q" autocomplete="off">
+      </form>
+    </div>
+    <nav class="filters" id="filters"></nav>
+  </div>
+  <div class="rwrap">
+    <p class="rstats" id="rstats"></p>
+    <div id="rlist"></div>
+    <button id="more">Muat lebih banyak</button>
+  </div>
+</main>
+
+<footer>
+  <a href="https://fauzy.eu.org">fauzy.eu.org</a>·
+  <a href="https://perpus.fauzy.eu.org">PerpusDigital</a>·
+  <a href="https://wildan.fauzy.eu.org">Blog</a>·
+  <a href="https://notes.fauzy.eu.org">Notes</a>·
+  <a href="https://uang.fauzy.eu.org">FreedomFund</a>·
+  <a href="https://brekstore.biz.id">Brek Store</a>
+  <div style="margin-top:8px">Indeks mandiri — tanpa Google, tanpa pelacak. <span id="idxInfo"></span></div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('fz-search-theme');
+  if(saved) root.setAttribute('data-theme',saved);
+  else if(matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme','dark');
+  document.getElementById('themeBtn').onclick=function(){
+    var cur=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',cur); localStorage.setItem('fz-search-theme',cur);
+  };
+
+  var ITEMS=[], FILTER='Semua', PAGE=0, RESULTS=[], QUERY='';
+  var PER=20;
+  var FILTERS=['Semua','PerpusDigital','Blog','Notes','Brek Store','Lainnya'];
+  var LAIN=['fauzy.eu.org','Tentang','FreedomFund'];
+  var BADGE={'PerpusDigital':'P','Blog':'B','Notes':'N','Brek Store':'S','fauzy.eu.org':'F','Tentang':'T','FreedomFund':'Rp'};
+
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function esc(s){return (s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function hl(text,toks){
+    var out=esc(text);
+    toks.forEach(function(t){
+      if(t.length<2) return;
+      var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');
+      out=out.replace(re,'<mark>$1</mark>');
+    });
+    return out;
+  }
+  function crumb(u){
+    try{var p=new URL(u);var seg=p.pathname.split('/').filter(Boolean).map(function(x){try{return decodeURIComponent(x);}catch(e){return x;}});
+      return p.hostname+(seg.length?' › '+seg.join(' › '):'');}catch(e){return u;}
+  }
+  function search(q){
+    var toks=norm(q).split(/\s+/).filter(Boolean);
+    if(!toks.length) return [];
+    var phrase=norm(q).trim();
+    var out=[];
+    for(var i=0;i<ITEMS.length;i++){
+      var it=ITEMS[i];
+      if(FILTER==='Lainnya'){ if(LAIN.indexOf(it.s)<0) continue; }
+      else if(FILTER!=='Semua' && it.s!==FILTER) continue;
+      var t=it._t, k=it._k, d=it._d, score=0, ok=true;
+      for(var j=0;j<toks.length;j++){
+        var tok=toks[j], hit=false;
+        if(t.indexOf(tok)>=0){score+=10;hit=true;}
+        if(k.indexOf(tok)>=0){score+=4;hit=true;}
+        if(d.indexOf(tok)>=0){score+=2;hit=true;}
+        if(!hit){ok=false;break;}
+      }
+      if(!ok) continue;
+      if(phrase.length>3 && t.indexOf(phrase)>=0) score+=25;
+      out.push({it:it,score:score});
+    }
+    out.sort(function(a,b){return b.score-a.score || a.it.t.localeCompare(b.it.t);});
+    return out;
+  }
+  function render(reset){
+    if(reset){PAGE=0;RESULTS=search(QUERY);}
+    var list=document.getElementById('rlist');
+    if(reset) list.innerHTML='';
+    var toks=norm(QUERY).split(/\s+/).filter(Boolean);
+    var slice=RESULTS.slice(0,(PAGE+1)*PER);
+    var html='';
+    slice.slice(reset?0:PAGE*PER).forEach(function(r){
+      var it=r.it;
+      html+='<article class="result"><div class="site"><span class="badge">'+esc(BADGE[it.s]||'?')+'</span><span>'+esc(it.s)+'<br><span class="crumb">'+esc(crumb(it.u))+'</span></span></div>'
+        +'<h3><a href="'+esc(it.u)+'">'+hl(it.t,toks)+'</a></h3>'
+        +'<p>'+hl(it.d||'',toks)+'</p></article>';
+    });
+    list.insertAdjacentHTML('beforeend',html);
+    document.getElementById('more').style.display = RESULTS.length>slice.length ? 'block':'none';
+    if(reset){
+      document.getElementById('rstats').textContent = RESULTS.length
+        ? 'Sekitar '+RESULTS.length.toLocaleString('id-ID')+' hasil untuk “'+QUERY+'”'
+        : '';
+      if(!RESULTS.length){
+        list.innerHTML='<div class="noresult">Tidak ditemukan hasil untuk <b>“'+esc(QUERY)+'”</b>.<br>Coba kata kunci lain, periksa ejaan, atau pakai kata yang lebih umum — misalnya nama penulis atau satu kata dari judul buku.</div>';
+      }
+    }
+  }
+  function go(q, push){
+    QUERY=q.trim();
+    if(!QUERY) return;
+    document.getElementById('home').style.display='none';
+    document.getElementById('results').style.display='block';
+    document.getElementById('resInput').value=QUERY;
+    document.title=QUERY+' — fauzy.search';
+    if(push!==false) history.pushState({q:QUERY},'', '?q='+encodeURIComponent(QUERY));
+    render(true);
+    window.scrollTo(0,0);
+  }
+  function buildFilters(){
+    var nav=document.getElementById('filters'); nav.innerHTML='';
+    FILTERS.forEach(function(f){
+      var b=document.createElement('button'); b.className='fbtn'+(f===FILTER?' on':''); b.textContent=f;
+      b.onclick=function(){FILTER=f;buildFilters();render(true);};
+      nav.appendChild(b);
+    });
+  }
+  ['homeForm','resForm'].forEach(function(id){
+    document.getElementById(id).addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=(id==='homeForm'?document.getElementById('homeInput'):document.getElementById('resInput')).value;
+      go(v);
+    });
+  });
+  document.getElementById('more').onclick=function(){PAGE++;render(false);};
+  document.getElementById('logoLink').onclick=function(e){e.preventDefault();history.pushState({},'','/');location.reload();};
+  window.addEventListener('popstate',function(){location.reload();});
+
+  var sug=['dunia sophie','kant','pramoedya','dana darurat','agatha christie','stoik','mobile legends'];
+  var sg=document.getElementById('suggest');
+  sug.forEach(function(s){
+    var b=document.createElement('button'); b.className='chip'; b.textContent=s;
+    b.onclick=function(){go(s);}; sg.appendChild(b);
+  });
+  buildFilters();
+
+  fetch('index.json').then(function(r){return r.json();}).then(function(data){
+    ITEMS=data.items.map(function(it){it._t=norm(it.t);it._k=norm(it.k||'');it._d=norm(it.d||'');return it;});
+    document.getElementById('homeStats').textContent='Mengindeks '+data.count.toLocaleString('id-ID')+' halaman & buku dari semua situs';
+    document.getElementById('idxInfo').textContent='Indeks berisi '+data.count.toLocaleString('id-ID')+' entri.';
+    var q=new URLSearchParams(location.search).get('q');
+    if(q){document.getElementById('homeInput').value=q; go(q,false);}
+  }).catch(function(){
+    document.getElementById('homeStats').textContent='Indeks gagal dimuat — coba segarkan halaman.';
+  });
+})();
+</script>
 </body>
 </html>
